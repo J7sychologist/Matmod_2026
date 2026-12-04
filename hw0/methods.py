@@ -39,25 +39,28 @@ def midpoint_rectangles(a, b, n):
 
 
 def runge_error(i_2n, i_n, p):
-    """Оценка погрешности по правилу Рунге: delta = tetta * |I_2n - I_n|.
+    """Оценка погрешности по правилу Рунге: delta = theta * |I_2n - I_n|.
 
     p — порядок точности метода: 1 для левых/правых, 2 для средних.
     """
-    tetta = 1.0 / (2 ** p - 1)
-    return tetta * abs(i_2n - i_n)
+    theta = 1.0 / (2 ** p - 1)
+    return theta * abs(i_2n - i_n)
 
 
-def solve_with_runge(method, a, b, n_start, eps, p):
+def solve_with_runge(method, a, b, n_start, eps, p, max_doublings=50):
     """Считает интеграл методом `method`, удваивая n, пока delta <= eps.
 
     Возвращает (n, I, delta): итоговое число разбиений, результат
     и оценку погрешности этого результата.
     """
     n = n_start
-    while True:
-        i_n = method(a, b, n)
+    i_n = method(a, b, n)
+    for _ in range(max_doublings):
         i_2n = method(a, b, 2 * n)
         delta = runge_error(i_2n, i_n, p)
         if delta <= eps:
             return 2 * n, i_2n, delta
-        n *= 2
+        n, i_n = 2 * n, i_2n
+    raise RuntimeError(
+        "точность eps=%g не достигнута за %d удвоений" % (eps, max_doublings)
+    )
