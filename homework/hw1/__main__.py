@@ -7,13 +7,13 @@
 """
 from .rectangles import left_rect, mid_rect, right_rect
 
-# TODO: посчитайте ln(9) вручную и впишите число вместо None
+# TODO: посчитайте ln(9) - ln(1) вручную и впишите число вместо None
 EXACT = None
 
 
 def main():
     if EXACT is None:
-        print("Впишите вручную посчитанное значение ln(9)")
+        print("Впишите вручную посчитанное значение ln(9) - ln(1)")
         print("в переменную EXACT в файле __main__.py")
         return
 
