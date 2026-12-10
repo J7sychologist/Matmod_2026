@@ -3,7 +3,7 @@
 Запуск из корня репозитория (для исходной заготовки):
     python -m homework.hw1
 После копирования в свою папку:
-    python -m ivanov_petr.hw1
+    python -m slavkina_masha.hw1
 """
 from .rectangles import left_rect, mid_rect, right_rect
 
