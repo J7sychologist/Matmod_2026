@@ -8,7 +8,7 @@
 from .rectangles import left_rect, mid_rect, right_rect
 
 # TODO: посчитайте ln(9) - ln(1) вручную и впишите число вместо None
-EXACT = 2.19722457734
+EXACT = 2.1972
 
 
 def main():
