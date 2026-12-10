@@ -27,4 +27,3 @@ def mid_rect(f, a, b, n):
     x = np.arange(a + h / 2, b + h / 2, h)
     integral_mid = h * np.sum(f(x))
     return integral_mid
-
