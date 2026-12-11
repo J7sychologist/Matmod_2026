@@ -1,20 +1,20 @@
-"""HW1 — реализуйте три метода прямоугольников.
-
-Подсказка: как это устроено, показано в классном примере
-homework/hw0/rectangles.py. Разрешённые библиотеки: numpy, matplotlib.
-"""
-
-
 def left_rect(f, a, b, n):
-    """Левые прямоугольники: h * сумма f(x_i), x_i = a + i*h, i = 0..n-1."""
-    raise NotImplementedError("реализуйте левые прямоугольники")
-
+    h = (b - a)/n
+    sm = 0
+    for i in range(n):
+        sm += f(a + i*h)
+    return h*sm
 
 def right_rect(f, a, b, n):
-    """Правые прямоугольники: h * сумма f(x_i), x_i = a + i*h, i = 1..n."""
-    raise NotImplementedError("реализуйте правые прямоугольники")
-
+    h = (b - a)/n
+    sm = 0
+    for i in range(1, n+1):
+        sm += f(a + i*h)
+    return h*sm
 
 def mid_rect(f, a, b, n):
-    """Средние прямоугольники: h * сумма f(серёд разбиений)."""
-    raise NotImplementedError("реализуйте средние прямоугольники")
+    h = (b - a)/n
+    sm = 0
+    for i in range(n):
+        sm += f(a + (i + 0.5)*h)
+    return h*sm
