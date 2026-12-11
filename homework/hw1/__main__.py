@@ -1,14 +1,7 @@
-"""HW1 — I = интеграл от 1 до 9 dx/x, n = 8.
-
-Запуск из корня репозитория (для исходной заготовки):
-    python -m homework.hw1
-После копирования в свою папку:
-    python -m ivanov_petr.hw1
-"""
 from .rectangles import left_rect, mid_rect, right_rect
 
-# TODO: посчитайте ln(9) - ln(1) вручную и впишите число вместо None
-EXACT = None
+
+EXACT = 2.1972
 
 
 def main():
