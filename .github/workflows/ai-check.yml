@@ -1,0 +1,85 @@
+name: AI-content check
+
+# Эвристическая проверка кода учеников на признаки ИИ-генерации.
+# Отчёт публикуется комментарием в PR (обновляется при каждом push).
+
+on:
+  pull_request:
+    paths:
+      - "**/*.py"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ai-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (merge-ссылка PR)
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Определить изменённые .py файлы
+        id: files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate \
+            "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" \
+            --jq '[.[] | select(.status != "removed")
+                   | select(.filename | endswith(".py"))
+                   | select((.filename | startswith("tools/")) | not)
+                   | select((.filename | startswith("classwork/")) | not)
+                   | select((.filename | startswith("homework/")) | not)
+                   | select((.filename | startswith("templates/")) | not)
+                   | .filename] | .[]' > changed_py.txt
+          if [ -s changed_py.txt ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Прогнать ai_check.py
+        if: steps.files.outputs.found == 'true'
+        run: |
+          xargs -r -d '\n' python tools/ai_check.py < changed_py.txt | tee ai_report.txt
+
+      - name: Опубликовать комментарий в PR
+        if: steps.files.outputs.found == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('ai_report.txt', 'utf8');
+            const marker = '<!-- ai-check -->';
+            const body = marker + '\n' +
+              '### Проверка на ИИ-контент (эвристика)\n\n' +
+              '```text\n' + report.trim() + '\n```\n\n' +
+              'Эвристика — повод задать вопросы, не приговор. ' +
+              'Итоговое решение за преподавателем.';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const old = comments.find(c => c.body && c.body.includes(marker));
+            if (old) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: old.id,
+                body: body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: body,
+              });
+            }
