@@ -20,7 +20,7 @@ def runge_split(solve, order):
         delta = runge_delta(ys_h[-1], ys_h2[-1], order)
 
         if delta < eps:
-            return n_splits + 1, h_cur / 2, delta
+            return n_splits, h_cur, delta
 
         h_cur /= 2
         n_splits += 1
