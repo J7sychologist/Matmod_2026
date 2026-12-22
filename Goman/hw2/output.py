@@ -14,10 +14,6 @@ def print_table(x, y):
 
 
 def print_runge(rows):
-    """Печать сводки по правилу Рунге.
-
-    rows — кортежи (метод, число дроблений, h_min, delta).
-    """
     header = (f"{'Метод':<32} | {'дроблений':>9} | "
               f"{'h_min':>12} | {'delta':>10}")
     sep = "-" * len(header)
