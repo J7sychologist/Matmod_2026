@@ -18,7 +18,7 @@ def solve_ivp(step, h):
     yk = y0
     y = []
     x = []
-    for i in range(0,11):
+    for i in range(round((b - a) / h) + 1):
         xs = a + i * h
         y.append(yk)
         x.append(xs)
