@@ -15,10 +15,10 @@ def f(x, y):
 
 
 def solve_ivp(step, h):
-    x = np.arange(a, b, h)
+    x = np.arange(a, b + h, h)
     yk = y0
     y = []
     for i in x:
-        y.append((i - yk) / 3)
+        y.append(yk)
         yk = step(yk, i, h)
     return x, y
