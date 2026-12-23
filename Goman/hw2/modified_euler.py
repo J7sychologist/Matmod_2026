@@ -1,0 +1,13 @@
+from .input import f, solve_ivp
+
+ORDER = 2
+
+
+def modified_euler_step(x, y, h):
+    k1 = f(x, y)
+    k2 = f(x + h / 2, y + h * k1 / 2)
+    return y + h * k2
+
+
+def solve(h):
+    return solve_ivp(modified_euler_step, h)
