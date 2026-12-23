@@ -5,7 +5,7 @@ ORDER = 1
 
 
 def euler_step(x, y, h):
-    return y + h*f(x, y)
+    return y + h * f(x, y)
 
 
 def solve(h):
